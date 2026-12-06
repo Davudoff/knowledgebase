@@ -1,0 +1,19 @@
+{{define "layout"}}<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/static/style.css?v=6"><title>{{.Title}} · База знаний</title><script defer src="/static/interface.js?v=4"></script><script defer src="/static/app.js?v=7"></script>
+<body data-user="{{.UID}}" data-role="{{.Role}}">
+<header><a class="brand" href="/"><i></i>База знаний</a><span class="role"><b>{{.Login}}</b> · {{if eq .Role "admin"}}Администратор{{else if eq .Role "editor"}}Редактор{{else}}Читатель{{end}}</span>
+<nav><a href="/">Главная</a><a href="/categories">Разделы</a><a href="/tags">Теги</a><a href="/help">Помощь</a>{{if eq .Role "admin"}}<a href="/admin">Управление</a>{{end}}</nav>
+{{if ne .Role "reader"}}<a class="btn" href="/articles/new">＋ Новая статья</a>{{end}}
+<form method="post" action="/logout"><button class="plain">Выйти</button></form></header>
+<main>{{if eq .Page "faq.html"}}{{template "content" .}}{{else}}<div class="hero">{{if eq .Page "index.html"}}<h1 id="headline">{{if .ActiveTag}}#{{.ActiveTag}}{{else if .ActiveCat}}Раздел{{else}}Найдите ответ<br>на рабочий вопрос{{end}}</h1>{{else}}<div id="crumb"><a href="/">База знаний</a> / {{.Title}}</div>{{end}}
+<form class="finder" action="/search"><input type="search" name="q" value="{{.Query}}" placeholder="Поиск по статьям" aria-label="Поиск по статьям"><button aria-label="Найти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form></div>
+<div id="notice" role="alert" hidden></div>
+<div class="grid"><aside><details id="directory" open><summary>Навигация</summary><input type="search" id="filter" placeholder="Фильтр по названию" aria-label="Фильтр дерева"><div id="tree"></div></details><nav class="side-help" aria-label="Справка"><a href="/help">С чего начать</a><a href="/faq">Частые вопросы</a><a href="/guide">Памятка редактору</a></nav></aside>
+<section>{{template "content" .}}</section></div>
+{{if and (eq .Page "index.html") (not .ActiveCat) (not .ActiveTag)}}{{template "answers" .}}{{end}}
+{{end}}</main>
+<footer><a class="brand" href="/"><i></i>База знаний</a><nav aria-label="Дополнительные страницы"><a href="/categories">Разделы</a><a href="/tags">Теги</a><a href="/help">Руководство</a><a href="/faq">Вопросы и ответы</a><a href="/guide">Редактору</a></nav></footer>
+<dialog id="decision" aria-labelledby="decision-title" aria-describedby="decision-body">
+<form method="dialog"><h2 id="decision-title"></h2><p id="decision-body"></p>
+<div class="actions"><button class="ghost" value="cancel" autofocus>Отмена</button><button id="approve" value="yes">Продолжить</button></div></form></dialog>
+<div id="feedback" role="status" hidden></div>
+</body></html>{{end}}

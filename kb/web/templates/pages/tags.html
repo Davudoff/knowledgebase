@@ -1,0 +1,4 @@
+{{define "content"}}<h1>Каталог тегов</h1><p>Выберите тему, чтобы увидеть связанные статьи из разных разделов. Число рядом с тегом показывает, сколько материалов вам доступно, включая архивные.</p>
+{{if .Tags}}<div class="panel lookup"><label>Найти тег<input type="search" id="tag-query" placeholder="Например, отчёт"></label><p id="tag-count" role="status"></p></div>
+<div class="tag-grid">{{range .Tags}}<a class="card" href="/?tag={{.Name}}"><span>#{{.Name}}</span><b>{{.Count}}</b></a>{{end}}</div>
+{{else}}<div class="panel">У доступных статей пока нет тегов. <a href="/categories">Перейти к разделам →</a></div>{{end}}{{end}}

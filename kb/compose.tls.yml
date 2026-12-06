@@ -1,0 +1,10 @@
+services:
+  proxy:
+    profiles: ["caddy"]
+  app:
+    image: kb-local:tls
+    ports: ["${KB_BIND:-443}:8080"]
+    environment:
+      KB_CERT: /tls/cert.pem
+      KB_KEY: /tls/key.pem
+    volumes: ["${KB_TLS_DIR:?}:/tls:ro"]

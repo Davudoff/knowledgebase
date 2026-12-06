@@ -1,0 +1,28 @@
+{{define "answers"}}
+<section class="answers" aria-labelledby="answers-title">
+<div class="answers-intro">
+{{if eq .Page "faq.html"}}<h1 id="answers-title">Часто задаваемые вопросы</h1>{{else}}<h2 id="answers-title">Часто задаваемые вопросы</h2>{{end}}
+<p>Как найти инструкцию, получить доступ к разделу или вернуть прежнюю версию статьи? Выберите тему или введите свой вопрос.</p>
+<input type="search" id="faq-query" aria-label="Поиск по вопросам и ответам" placeholder="Поиск по вопросам и ответам">
+</div>
+<div class="answers-columns">
+<div id="topics" role="group" aria-label="Темы вопросов"></div>
+<div class="answers-list"><p id="faq-count" role="status"></p>
+{{template "questions" .}}</div>
+</div>
+{{if eq .Page "index.html"}}<a class="btn ghost faq-link" href="/faq">Открыть страницу вопросов →</a>{{end}}
+</section>{{end}}
+{{define "questions"}}
+<section class="faq-group"><h2>Поиск и навигация</h2>
+<details class="question"><summary>Как найти инструкцию, если я не помню заголовок?</summary><p>Введите в <a href="/">поиске по статьям на главной</a> слова из текста, например «приёмка материалов». Если результатов мало, оставьте одно слово. Поиск учитывает формы русских слов.</p></details>
+<details class="question"><summary>Где искать раздел по названию?</summary><p>Откройте <a href="/categories">разделы</a> и введите часть названия. В списке останутся подходящие разделы. Чтобы вернуться ко всему списку, нажмите «Сбросить».</p></details>
+</section>
+<section class="faq-group"><h2>Вход и доступ</h2>
+<details class="question"><summary>Почему не открывается ссылка коллеги?</summary><p>Проверьте адрес и логин в шапке. Материал могли удалить или переместить в закрытый раздел. Передайте администратору ссылку и свой логин, чтобы он проверил доступ, в том числе к родительским разделам.</p></details>
+<details class="question"><summary>Что делать, если я забыл пароль?</summary><p>Попросите администратора задать новый пароль. После сброса потребуется повторный вход на всех устройствах.</p></details>
+</section>
+<section class="faq-group"><h2>Статьи и файлы</h2>
+<details class="question"><summary>Как прикрепить фотографию или документ?</summary><p>Сначала сохраните статью. В блоке «Вложения» выберите файл до 10 МиБ и нажмите «Прикрепить». Вставка изображения в текст описана в <a href="/guide#files-guide">памятке</a>.</p></details>
+<details class="question"><summary>Что изменится при восстановлении версии?</summary><p>Система создаст новую версию с прежними заголовком, текстом и тегами. Остальные версии сохранятся. Раздел, статус и вложения останутся текущими.</p></details>
+</section>
+{{end}}

@@ -1,0 +1,56 @@
+name: kb-server
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+  app:
+    build: .
+    volumes: ["files:/files"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KB_FILES: /files
+      DATABASE_URL: "postgres://postgres:${DB_PASSWORD:?}@db/postgres?sslmode=disable"
+      KB_ADMIN_PASSWORD: ${KB_ADMIN_PASSWORD:-}
+      GIN_MODE: release
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["${KB_BIND:-443}:443"]
+    environment:
+      KB_HOST: ${KB_HOST:?}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certs:/data"]
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:?}
+    volumes: ["backups:/backup", "files:/files:ro"]
+    depends_on: [app]
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        umask 077
+        while true; do
+          mkdir -p /backup/staging
+          if pg_dump -h db -U postgres -Fc postgres > /backup/staging/db.dump && tar -cf /backup/temp -C /backup/staging db.dump -C / files; then
+            mv /backup/temp /backup/$$(date -u +%F).tar
+            find /backup -name '*.tar' -mtime +13 -delete
+            sleep 86400
+          else
+            sleep 60
+          fi
+        done
+volumes:
+  data:
+  certs:
+  backups:
+  files:

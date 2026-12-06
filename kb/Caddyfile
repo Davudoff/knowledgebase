@@ -1,0 +1,4 @@
+{$KB_HOST} {
+    tls internal
+    reverse_proxy app:8080
+}

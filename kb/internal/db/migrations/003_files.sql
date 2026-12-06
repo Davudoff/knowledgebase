@@ -1,0 +1,1 @@
+ALTER TABLE attachments ALTER data DROP NOT NULL, ADD blob text CHECK(blob ~ '^[a-f0-9]{64}$'), ADD size integer, ADD CHECK(data IS NOT NULL OR (blob IS NOT NULL AND size IS NOT NULL));

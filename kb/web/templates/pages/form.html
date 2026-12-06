@@ -1,0 +1,30 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+<form class="editor" method="post" action="{{if .Article.ID}}/articles/{{.Article.ID}}{{else}}/articles{{end}}">
+  <label>Заголовок
+    <input type="text" name="title" value="{{.Article.Title}}" maxlength="200" required autofocus>
+  </label>
+  <div class="row">
+    <label>Раздел
+      <select name="category_id">
+        <option value="">— без раздела —</option>
+        {{$cur := .Article.CategoryID}}
+        {{range .Categories}}
+          <option value="{{.ID}}" {{if $cur}}{{if eq (deref $cur) .ID}}selected{{end}}{{end}}>{{.Name}}</option>
+        {{end}}
+      </select>
+    </label>
+    <label>Теги (через запятую)
+      <input type="text" name="tags" value="{{.Tags}}" placeholder="монтаж, инструкция">
+    </label>
+  </div>
+  <label>Текст (Markdown)
+    <textarea name="body" rows="13">{{.Article.BodyMD}}</textarea>
+  </label>
+  <p id="draft" role="status">После сохранения можно добавить файлы и изображения.</p><div class="actions">
+    <button class="btn" type="submit">Сохранить</button>
+    <a class="btn ghost" href="{{if .Article.ID}}/articles/{{.Article.ID}}{{else}}/{{end}}">Отмена</a>
+  </div>
+</form>
+{{end}}

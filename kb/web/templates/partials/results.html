@@ -1,0 +1,26 @@
+{{define "results"}}
+{{if .Query}}{{if .Prev}}<a class="btn ghost" href="/search?q={{.Query}}&amp;page={{.Prev}}">← Назад</a>{{end}}
+  {{if .Results}}
+    <p class="muted">Показано результатов — {{len .Results}}</p>
+    {{range .Results}}
+      <article class="card">
+        <h3><a href="/articles/{{.ID}}">{{.Title}}</a></h3>
+        <p class="snippet">{{snippet .Snippet}}</p>
+        {{template "meta" .}}
+      </article>
+    {{end}}{{if .More}}<a class="btn" href="/search?q={{.Query}}&amp;page={{.Next}}">Далее →</a>{{end}}
+  {{else}}
+    <p class="muted">По запросу «{{.Query}}» ничего не найдено.</p>
+  {{end}}
+{{else}}
+  <p class="muted">Введите запрос — результаты появятся по мере набора.</p>
+{{end}}
+{{end}}
+
+{{define "meta"}}
+<p class="meta">
+  {{if .CategoryName}}<span class="cat">{{.CategoryName}}</span>{{end}}
+  {{range .Tags}}<a class="tag" href="/?tag={{.}}">#{{.}}</a>{{end}}
+  <span class="muted">{{date .UpdatedAt}}</span>
+</p>
+{{end}}
